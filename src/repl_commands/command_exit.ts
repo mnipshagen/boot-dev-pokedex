@@ -1,7 +1,8 @@
-import { CLICommand } from "../types/cli.js";
+import { CLICommand, State } from "../types/repl.js";
 
-export function commandExit(_commands: Record<string, CLICommand>) {
+export async function commandExit(state: State) {
   console.log("Closing the Pokedex... Goodbye!");
+  state.readline.close();
   process.exit(0);
 }
 

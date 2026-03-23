@@ -1,5 +1,4 @@
-import { createInterface } from "readline";
-import { getCommands } from "./repl_commands/repl_commands.js";
+import { State } from "./types/repl.js";
 
 export function cleanInput(input: string): string[] {
   input = input.trim();
@@ -8,16 +7,11 @@ export function cleanInput(input: string): string[] {
   return input.split(/\s+/).map((word) => word.trim().toLowerCase());
 }
 
-export function startREPL() {
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "Pokedex > ",
-  });
+export function startREPL(state: State) {
+  const rl = state.readline;
+  const commands = state.commands;
 
-  const commands = getCommands();
-
-  rl.on("line", (input) => {
+  rl.on("line", async (input) => {
     const words = cleanInput(input);
     if (words.length === 0) {
       rl.prompt();
@@ -26,7 +20,11 @@ export function startREPL() {
 
     const command = words[0];
     if (commands[command]) {
-      commands[command].callback(commands);
+      try {
+        await commands[command].callback(state);
+      } catch (e) {
+        console.error(e);
+      }
     } else {
       console.log(`Unknown command: ${command}`);
     }
@@ -34,5 +32,5 @@ export function startREPL() {
     rl.prompt();
   });
 
-  rl.prompt();
+  state.readline.prompt();
 }
