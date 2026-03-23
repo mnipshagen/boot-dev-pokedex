@@ -1,4 +1,5 @@
 import { createInterface } from "readline";
+import { getCommands } from "./repl_commands/repl_commands.js";
 
 export function cleanInput(input: string): string[] {
   input = input.trim();
@@ -14,13 +15,22 @@ export function startREPL() {
     prompt: "Pokedex > ",
   });
 
+  const commands = getCommands();
+
   rl.on("line", (input) => {
     const words = cleanInput(input);
     if (words.length === 0) {
       rl.prompt();
       return;
     }
-    console.log(`Your command was: ${words[0]}`);
+
+    const command = words[0];
+    if (commands[command]) {
+      commands[command].callback(commands);
+    } else {
+      console.log(`Unknown command: ${command}`);
+    }
+
     rl.prompt();
   });
 
