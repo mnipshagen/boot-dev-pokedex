@@ -1,5 +1,6 @@
 import { type Interface } from "readline";
 import { PokeAPI } from "src/pokeapi.js";
+import { Cache } from "src/pokecache.js";
 
 export type CLICommand = {
   name: string;
