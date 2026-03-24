@@ -6,6 +6,7 @@ import { mapbCommand } from "./command_mapb.js";
 import { exploreCommand } from "./command_explore.js";
 import { catchCommand } from "./command_catch.js";
 import { inspectCommand } from "./command_inspect.js";
+import { pokedexCommand } from "./command_pokedex.js";
 
 export function getCommands(): Record<string, CLICommand> {
   return {
@@ -16,5 +17,6 @@ export function getCommands(): Record<string, CLICommand> {
     explore: exploreCommand,
     catch: catchCommand,
     inspect: inspectCommand,
+    pokedex: pokedexCommand,
   };
 }
