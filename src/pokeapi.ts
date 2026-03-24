@@ -32,8 +32,12 @@ export class PokeAPI {
     }
 
     const response = await fetch(pageURL);
-    const data = await response.json();
-    this.#cache.add<LocationArea>(pageURL, data);
-    return data;
+    try {
+      const data = await response.json();
+      this.#cache.add<LocationArea>(pageURL, data);
+      return data;
+    } catch (e) {
+      throw new Error(`Failed to fetch location ${locationName}`);
+    }
   }
 }

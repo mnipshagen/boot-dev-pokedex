@@ -1,11 +1,10 @@
 import { type Interface } from "readline";
 import { PokeAPI } from "src/pokeapi.js";
-import { Cache } from "src/pokecache.js";
 
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => Promise<void>;
+  callback: (state: State, ...args: string[]) => Promise<void>;
 };
 
 export type PokeAPIState = {

@@ -19,9 +19,13 @@ export function startREPL(state: State) {
     }
 
     const command = words[0];
+    let args: string[] = [];
+    if (words.length > 1) {
+      args = words.slice(1);
+    }
     if (commands[command]) {
       try {
-        await commands[command].callback(state);
+        await commands[command].callback(state, ...args);
       } catch (e) {
         console.error(e);
       }
