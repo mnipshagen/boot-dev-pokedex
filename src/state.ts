@@ -20,6 +20,7 @@ export function initState(): State {
       nextLocationsURL: undefined,
       prevLocationsURL: undefined,
     },
+    pokedex: {},
   };
 
   return state;

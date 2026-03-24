@@ -1,4 +1,4 @@
-import { LocationArea, ShallowLocations } from "./types/pokeapi.js";
+import { LocationArea, Pokemon, ShallowLocations } from "./types/pokeapi.js";
 import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
@@ -25,7 +25,7 @@ export class PokeAPI {
   }
 
   async fetchLocation(locationName: string): Promise<LocationArea> {
-    const pageURL = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const pageURL = `${PokeAPI.baseURL}/location-area/${locationName.toLowerCase()}`;
 
     if (this.#cache.get<LocationArea>(pageURL)) {
       return this.#cache.get<LocationArea>(pageURL)!;
@@ -38,6 +38,23 @@ export class PokeAPI {
       return data;
     } catch (e) {
       throw new Error(`Failed to fetch location ${locationName}`);
+    }
+  }
+
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const pageURL = `${PokeAPI.baseURL}/pokemon/${pokemonName.toLowerCase()}`;
+
+    if (this.#cache.get<Pokemon>(pageURL)) {
+      return this.#cache.get<Pokemon>(pageURL)!;
+    }
+
+    const response = await fetch(pageURL);
+    try {
+      const data = await response.json();
+      this.#cache.add<Pokemon>(pageURL, data);
+      return data;
+    } catch (e) {
+      throw new Error(`Failed to fetch pokemon ${pokemonName}`);
     }
   }
 }
